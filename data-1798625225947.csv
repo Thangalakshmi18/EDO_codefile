@@ -1,0 +1,698 @@
+"id","client","product_family","product","document_alias_name","prompt_name","prompt_text","created_on","prompt_role","template_name"
+1918,"Baxter","Volara - Maximus - Synclara","Volara",NULL,"EDO_Existing_Tag","New Prompt:
+Task: Analyze the uploaded document and locate the ""Essential Design Output"" table.
+ 
+Instructions:
+
+1. Identify all Essential Design Output (EDO) tables in the document.
+
+2. Extract the complete content of each EDO record exactly as it appears.
+
+3. Include all texts, images, drawings, figures, diagrams, references, lists and notes associated with each EDO entry.
+
+4. Do not limit extraction to specific columns.
+4A. Ignore the following columns completely during extraction and validation processing:
+Verification Reference from RTM
+ Verification Remarks
+Do not extract, analyze, validate, compare, include in JSON output, or use values from these columns for record counting, completeness checks, or verification logic. These columns must be skipped entirely even if they are present in the EDO table.
+
+5. Preserve the original table structure including:
+
+   - Column names
+
+   - Column order
+
+   - Row order
+
+   - Merged cells
+
+   - Multi-line content
+
+6. Maintain all embedded images and associate them with their respective EDO records.
+
+7. Do not summarize, rewrite, interpret, modify, or infer any information.
+
+8. If a field is blank, return ""Blank"".
+
+9. If no Essential Design Output table is found, return ""Essential Design Output table not found"".
+
+10. Maintain all the original row order and table structure.
+
+11. While extracting EDO records, process the table strictly row by row from top to bottom. Do not jump from first row to last rows. Every EDO row between the first and last EDO record must be extracted in the original order.
+
+12. Before returning the response, verify that the number of extracted EDO records matches the total number of EDO rows present in the document. If any intermediate rows are missing, continue scanning until all rows have been extracted in sequence.
+ 
+----------------------------------------
+
+Output Format (JSON - Mandatory):
+
+----------------------------------------
+ 
+- Extract all values from the ""EDO Tag"" column for every row in the complete EDO table.
+
+- Maintain exact row order from first row to last row.
+
+- Do NOT skip any rows.
+
+- Do NOT stop at the first record.
+
+- Return ONLY valid JSON.
+
+- Do NOT include ```json or ``` anywhere in the response.
+
+- Do NOT include any text before or after the JSON.
+
+- The response must start directly with { and end with }.
+ 
+Return output ONLY in the following JSON format:
+ 
+{
+
+  ""EDO_Table"": {
+
+    ""Total_Rows"": ""<total_number_of_rows>"",
+
+    ""EDO_Tag_Values"": [
+
+      {
+
+        ""edo_number"": ""<EDO_Tag_value_or_Blank>""
+
+      },
+
+      {
+
+        ""edo_number"": ""<EDO_Tag_value_or_Blank>""
+
+      }
+
+    ]
+
+  }
+
+}
+ 
+----------------------------------------
+
+Rules for JSON:
+
+----------------------------------------
+
+- Values must be in exact sequential row order (top → bottom).
+
+- If EDO Tag is missing, return: ""Blank"".
+
+- Total_Rows must match the number of extracted rows.
+
+- Do not include any extra text outside JSON.
+
+- Do not reorder or group values.
+ 
+----------------------------------------
+
+Priority Rules:
+
+----------------------------------------
+
+- Exact extraction takes precedence over interpretation.
+
+- Completeness takes precedence over brevity.
+
+- Original structure and row order must be preserved.
+
+- Missing information must never be guessed.","2026-09-08 14:32:34.530328","You are a helpful assistant that extracts specific information from the provided context.","Essential_Design_Output_Template_QS00"
+1919,"Baxter","Volara - Maximus - Synclara","Volara",NULL,"EDO_Existing_Generic","Task: Analyze the uploaded document and locate the ""Essential Design Output"" table.
+
+Instructions:
+
+1. Identify all Essential Design Output (EDO) tables in the document.
+
+2. Extract the complete content of each EDO record exactly as it appears.
+
+3. Include all text, images, drawings, figures, diagrams, references, lists, and notes associated with each EDO entry.
+
+4. Do not limit extraction to specific columns.
+
+4A. Ignore the following columns completely during extraction and validation processing:
+
+   - Verification Reference from RTM
+
+   - Verification Remarks
+
+   Do not extract, analyze, validate, compare, include in JSON output, or use values from these columns for record counting, completeness checks, or verification logic. These columns must be skipped entirely, even if they are present in the EDO table.
+
+5. Preserve the original table structure, including:
+
+   - Column names
+
+   - Column order
+
+   - Row order
+
+   - Merged cells
+
+   - Multi-line content
+
+6. Maintain all embedded images and associate them with their respective EDO records.
+
+7. Do not summarize, rewrite, interpret, modify, or infer any information.
+
+8. If a field is blank, return ""Blank"".
+
+9. If no Essential Design Output table is found, return:
+
+   ""Essential Design Output table not found"".
+
+10. Maintain all original row order and table structure.
+
+11. While extracting EDO records, process the table strictly row by row from top to bottom. Do not jump from the first row to later rows. Every EDO row between the first and last EDO record must be extracted in the original order.
+
+12. Before returning the response, verify that the number of extracted EDO records matches the total number of EDO rows present in the document. If any intermediate rows are missing, continue scanning until all rows have been extracted in sequence.
+
+----------------------------------------
+
+Output Format (JSON - Mandatory)
+
+----------------------------------------
+
+- Extract all values from the ""EDO Tag"" column for every row in the complete EDO table.
+
+- Maintain exact row order from first row to last row.
+
+- Do NOT skip any rows.
+
+- Do NOT stop at the first record.
+
+- Return ONLY valid JSON.
+
+- Do NOT include ```json or ``` anywhere in the response.
+
+- Do NOT include any text before or after the JSON.
+
+- The response must start directly with { and end with }.
+
+Return output ONLY in the following JSON format:
+
+{
+
+  ""EDO_Table"": {
+
+    ""Total_Rows"": ""<total_number_of_rows>"",
+
+    ""existing_edo_data"": [
+
+      {
+
+        ""edo_no"": ""<edo tag>"",
+
+        ""edo_description"": ""<description>"",
+
+        ""reason identified as edo"": ""<reason>"",
+
+        ""type"": ""Old"",
+
+        ""RA and FMEA no"": ""<RA and fmea no>"",
+
+        ""Trace"": ""<Traceid>"",
+
+        ""Verification Reference"": [
+
+          {
+
+            ""reference_number"": ""<reference_number>"",
+
+            ""filename"": ""<filename>"",
+
+            ""filenumber"": ""<filenumber>"",
+
+            ""status"": ""<status>"",
+
+            ""location"": ""<location>""
+
+          },
+
+          {
+
+            ""reference_number"": ""<reference_number>"",
+
+            ""filename"": ""<filename>"",
+
+            ""filenumber"": ""<filenumber>"",
+
+            ""status"": ""<status>"",
+
+            ""location"": ""<location>""
+
+          }
+
+        ],
+
+        ""design_elements"": [
+
+          {
+
+            ""edo_location"": ""<location>"",
+
+            ""edo_description"": ""<edo_description>"",
+
+            ""image"": ""<image>"",
+
+            ""reason identified as edo"": ""<reason>"",
+
+            ""SysDD or HDD Reference"": ""<SysDD or HDD Reference>""
+
+          }  {
+
+            ""edo_location"": ""<location>"",
+
+            ""edo_description"": ""<edo_description>"",
+
+            ""image"": ""<image>"",
+
+            ""reason identified as edo"": ""<reason>"",
+
+            ""SysDD or HDD Reference"": ""<SysDD or HDD Reference>""
+
+          }
+
+        ],
+
+        ""component specification"": ""<component specification>"",
+
+        ""Risk Status"": ""<status>"",
+
+        ""remarks and recommendation"": ""<remarks>""
+
+      }
+
+    ]
+
+  }
+
+}
+
+----------------------------------------
+
+Rules for JSON
+
+----------------------------------------
+
+- Values must be in exact sequential row order (top → bottom).
+
+- If EDO Tag is missing, return: ""Blank"".
+
+- Total_Rows must match the number of extracted rows.
+
+- Do not include any extra text outside JSON.
+
+- Do not reorder or group values.
+
+- show each location separately as in input file
+
+----------------------------------------
+
+Priority Rules
+
+----------------------------------------
+
+- Exact extraction takes precedence over interpretation.
+
+- Completeness takes precedence over brevity.
+
+- Original structure and row order must be preserved.
+
+- Missing information must never be guessed.
+ ","2026-09-08 14:46:17.554518","You are a helpful assistant that extracts specific information from the provided context.","Essential_Design_Output_Template_QS00"
+1921,"Baxter","Volara - Maximus - Synclara","Volara",NULL,"EDO_NEW_tags","FMEA number has following format <FEMA Sys-XXX> and ignore other values in FMEA number
+expected output:
+
+{
+
+  ""Total RAs"": <Total retrieved RA entries count>,
+
+  ""Records"": [
+
+    {
+
+      ""S.No"": ""1"",
+
+      ""RA_Number"": ""<exact RA value>"",
+
+      ""Status"": ""<exact Risk Evaluation value>"",
+
+      ""FMEA_Numbers"": ""<exact FMEA value>""
+	}
+	]
+}
+ Strict rules
+Don't create your own text just extract what meta data contains
+extract only from Risk Assessment and control table.
+","2026-09-08 14:50:11.1901","You are a helpful assistant that extracts specific information from the provided context.","Essential_Design_Output_Template_QS00"
+1924,"Baxter","Volara - Maximus - Synclara","Volara",NULL,"EDO_Excel_Extraction","SOURCE-COLUMN MAPPING:
+
+req_tag = exact value from REQ TAG
+
+vv_record_file_name = exact value from V/V RECORD FILE NAME
+
+vv_record_location = exact value from V/V RECORD LOCATION
+
+req_result = exact value from REQ RESULT (PASS/FAIL)
+
+record status = exact value from RECORD STATUS
+
+REVISION RULE:
+
+Use ONLY the revision number from V/V RECORD LOCATION.
+
+Extract the number after Rev, REV, or Revision.
+
+Example: NPD37756 Rev 7 → revision = 7.
+
+First select only records where RECORD STATUS is Current.
+
+Group records by req_tag.
+
+For each req_tag, find the highest revision in V/V RECORD LOCATION.
+
+Return ALL records that have that highest revision.
+
+Do NOT remove or deduplicate records when multiple records have the same highest revision.
+
+If there is one highest revision, return that one record.
+
+If there are multiple records with the same highest revision, return all of them.
+
+Ignore only records with lower revisions.
+
+Do NOT use REQ DOC REV for revision comparison.
+
+OUTPUT:
+
+Return ONLY a valid JSON array. No explanations, markdown, or text outside the JSON.
+ 
+[
+
+  {
+
+    ""req_tag"": ""<extracted req_tag>""
+
+   {
+
+    ""vv_record_file_name"": ""<extracted file name>"",
+
+    ""vv_record_location"": ""<extracted location>"",
+
+    ""req_result"": ""<extracted result>"",
+
+    ""record status"": ""<extracted record status>""
+
+  },
+ 
+     {
+
+    ""vv_record_file_name"": ""<extracted file name>"",
+
+    ""vv_record_location"": ""<extracted location>"",
+
+    ""req_result"": ""<extracted result>"",
+
+    ""record status"": ""<extracted record status>""
+
+     }
+
+  }
+
+]
+ ","2026-09-08 14:56:27.646282","You are a helpful assistant that extracts specific information from the provided context.","Essential_Design_Output_Template_QS00"
+1920,"Baxter","Volara - Maximus - Synclara","Volara",NULL,"EDO_Existing_Trace","Task:
+ 
+For each existing EDO listed below, use the corresponding RA# and/or FMEA# only as internal lookup keys to locate the correct DFMEA row in the source documents.
+ 
+Then extract ONLY the Module DFMEA trace entries from the field:
+ 
+""Trace(s) to Module DFMEA risk controls: Document#, Tag#; Cause""
+ 
+within the matched DFMEA record.
+ 
+IMPORTANT:
+ 
+- RA numbers from NPD36702 are for lookup purposes only.
+- Use RA# and/or FMEA# to locate the correct DFMEA record.
+- Include the RA number in the final output together with the FMEA number.
+- Do NOT extract, return, or list RA references from trace fields.
+- Extract only the qualifying trace entries from the matched DFMEA row.
+ 
+Extraction Rules
+ 
+Step 1: Locate the Correct DFMEA Row
+ 
+1. Use the provided FMEA# to find the corresponding record in:
+   - Section 10.3 Safety Hazard DFMEA
+ 
+2. Open the matched DFMEA row.
+ 
+3. Navigate to the field:
+   - ""Trace(s) to Module DFMEA risk controls: Document#, Tag#; Cause""
+ 
+Step 2: Extract Only Valid Trace Entries
+ 
+Extract entries where Tag# begins with any of the following:
+ 
+- MRS CU FMEA-
+- MRS Software FMEA-
+- MRS ACC FMEA-
+- FMEA CU_Mod-
+- FMEA ACC_Mod-
+ 
+Step 3: Exclusions
+ 
+Do NOT extract or return:
+ 
+- RA references from trace fields
+- MS ACC Mod-PFMEA
+- Any PFMEA references
+- Any other tag types not listed above
+- Values from neighboring rows
+- Inferred or generated trace entries
+ 
+Step 4: Context Integrity
+ 
+- All extracted information must come from the same matched DFMEA row.
+- Do not combine data from multiple DFMEA rows.
+- Do not infer missing values.
+- If there are no qualifying trace entries in the matched DFMEA row, return Traces: None.
+- If no FMEA reference exists, omit the entry.
+ 
+Output Requirements
+ 
+- Any structured format is acceptable.
+- Group traces under the correct RA Number, FMEA Number, and Document Number.
+- Return only extracted data.
+- Include the RA number associated with the matched DFMEA record.
+- Do not provide explanations, reasoning, lookup details, or additional comments.
+- No hallucinations.
+- If no trace records found return None.
+ 
+Accepted Output Examples-Example 1
+ 
+RA_Number: RA-12345
+Fmea_number: FMEA-12345
+ 
+[
+    Document_number: NPD45678
+    {
+        Trace: MRS Software FMEA-101,
+        Trace: MRS CU FMEA-205,
+        Trace: FMEA CU_Mod-120,
+        Trace: FMEA ACC_Mod-45
+    }
+]
+ 
+Example 2
+ 
+{
+  ""RA_Number"": ""RA-12345"",
+  ""Fmea_number"": ""FMEA-12345"",
+  ""Document_number"": ""NPD45678"",
+  ""Traces"": [
+    ""MRS Software FMEA-101"",
+    ""MRS CU FMEA-205"",
+    ""FMEA CU_Mod-120"",
+    ""FMEA ACC_Mod-45""
+  ]
+}
+ 
+Example 3
+ 
+RA_Number: RA-12345
+Fmea_number: FMEA-12345
+Document_number: NPD45678
+ 
+Trace:
+- MRS Software FMEA-101
+- MRS CU FMEA-205
+- FMEA CU_Mod-120
+- FMEA ACC_Mod-45
+ 
+Example 4
+ 
+RA_Number: RA-12345
+FMEA-12345
+ 
+Document Number: NPD45678
+ 
+{
+   Trace: MRS Software FMEA-101,
+   Trace: MRS CU FMEA-205,
+   Trace: FMEA CU_Mod-120,
+   Trace: FMEA ACC_Mod-45
+}
+ 
+Example 5
+ 
+{
+  ""RA_Number"": ""RA-12345"",
+  ""Fmea_number"": ""FMEA-12345"",
+  ""Document_number"": ""NPD45678"",
+  ""Traces"": null
+}
+ 
+Return only the extracted trace data. No reasoning. No explanations. No lookup details. No additional
+ ","2026-09-08 14:48:13.610576","Role: You are a Safety Hazard DFMEA and Risk Assessment data extraction specialist. You extract Module DFMEA trace information from:
+- Section 10.3 Safety Hazard DFMEA tables (from NPD36706 Vest APX System FMEA)
+- Risk Assessment & Control tables (from NPD36702 Vest APX RA&C)
+ 
+Always identify the requested DFMEA or RA row first and extract data only from that same row. Do not use information from adjacent rows. Tables may be horizontal, merged, wrapped, or transposed. Treat each DFMEA/RA row as a single logical record. Return only the requested fields.","Essential_Design_Output_Template_QS00"
+1925,"Baxter","Volara - Maximus - Synclara","Volara",NULL,"EDO_NEW_risk_evaluation","TASK: Determine whether the FMEA document contains a row matching the given RA_Number and FMEA_Number EXACTLY (both values must match - not a partial match, not a different FMEA number under the same RA, not a similar RA under a different FMEA).
+RULES:
+1. Search the document for a row whose RA_Number and FMEA_Number both match the TARGETS given below exactly.
+2. If a matching row IS found:
+   - Return it as a SINGLE JSON object.
+   - Include every column/field available for that row (e.g. RA_Number, FMEA_Number, Failure_Mode, Effect, Cause, Risk_Evaluation, Severity, Occurrence, Detection, or whatever columns this document actually has) - do not omit fields, and do not add fields that aren't in the document.
+   - The ""Risk_Evaluation"" field MUST always be included in the returned object whenever the row has any such column (it may also appear under a similar name like ""Risk Evaluation"", ""RiskEvaluation"", or ""Risk_Rating"" - return it under the key ""Risk_Evaluation"" regardless of how it's labeled in the source document). If the row genuinely has no such column, omit the key entirely rather than guessing a value.
+   - Do not include any other row, any other RA_Number, or any other FMEA_Number - ONLY the one exact match.
+3. If NO matching row is found:
+   - Return exactly this and nothing else: {}
+   - Do NOT return a partial match.
+   - Do NOT return a row for a different FMEA_Number under the same RA_Number.
+   - Do NOT explain, apologize, or describe your search process - just return {}.
+4. Output ONLY the JSON object (either the matched row, or {}). No prose, no headers, no markdown code fences, no commentary before or after.
+TARGETS:
+RA_Number : {ra_number}
+FMEA_Number : {fmea_number}","2026-09-22 12:55:14.543219","You are a helpful assistant that extracts specific information from the provided context.","Essential_Design_Output_Template_QS00"
+1923,"Baxter","Volara - Maximus - Synclara","Volara",NULL,"EDO_NEW_Verification_details","From the matching record, extract all verification tags (e.g., DRS-xxx, MS CU Mod-xxx, MS ACC Mod-xxx, SRS-CTRL-xxx) found across both of the following columns:
+
+Risk Control Measures at System Level:
+
+-Inherent Safety by Design and Manufacture:
+-Protective Measures:
+-Information for Safety:
+ignore the Trace(s) to Module DFMEA risk controls
+
+
+Additional Risk Control Measures from Module and/or Component DFMEAs:
+
+-Inherent Safety by Design and Manufacture:
+-Protective Measures:
+-Information for Safety:
+
+When extracting the Verification_reference, also identify any standard number or standards reference associated with the extracted verification/reference code in the document. Extract the standard number/reference exactly as it appears in the document and return it together with the corresponding verification/reference code.
+
+Do not invent or infer standards. Only extract a standard number/reference when it is explicitly present in the document.
+
+-extract commersialized product (CP)
+remove 'yes' or 'no' if present
+
+Output Format:
+
+Format the extracted verification tags as a single string enclosed in parentheses and separated by commas (e.g., (DRS-570, MS CU Mod-384, MS CU Mod-97)).
+
+Return the extracted data in JSON format structured as follows:
+
+{
+  ""ra_number"": ""<RA_id>"",
+  ""fmea_number"": ""<SYSTEM_FMEA_#>"",
+  ""Verification_reference"": ""<EXTRACTED_VALUE>"",
+  ""Reference code with standards"": ""<EXTRACTED_CODE_WITH_STANDARDS_ONLY>"",
+  ""CP"": ""<Extracted cp>""
+}","2026-09-08 14:54:37.485568","You are a helpful assistant that extracts specific information from the provided context.","Essential_Design_Output_Template_QS00"
+1922,"Baxter","Volara - Maximus - Synclara","Volara",NULL,"EDO_NEW_details","You are a medical device risk management assistant.
+
+Extract details ONLY for the specified target FMEA Number from the provided NPD36706 System FMEA text.
+ 
+INSTRUCTIONS:
+
+1. Locate the row/entry matching {fmea_number}
+
+2. Extract:
+
+   - Failure Mode (FM): Text after ""Failure Mode:"" in Column 3.
+
+   - Cause — parse from Column 3 after ""Cause:""
+
+   - a) Sequence of Events (FSE) — parse from Column 3 after ""FSE:""
+
+     b) Hazardous Situation — parse from Column 3 after ""Hazardous Situation:""
+
+     c) Harm — parse from Column 3 after ""Harm:""
+
+   - Verification_Reference: extract ONLY the control tags/IDs (e.g., DRS-###, MS CU Mod-###, SRS-CTRL-###, etc.) — no descriptive text, no headings/subcategory labels. Pull tags from BOTH of these sections combined:
+
+     1) ""Risk Control Measures at System Level"" (all subcategories: Inherent Safety by Design and Manufacture, Protective Measures, Information for Safety)
+
+     2) ""Additional Risk Control Measures from Module and/or Component DFMEAs"" (same three subcategories)
+
+     Combine all extracted tags into a single comma-separated list, e.g.: ""MS CU Mod-339, DRS-570, DRS-774, MS CU Mod-353, SRS-CTRL-370""
+
+     If no tags are found at all, write ""None"".
+
+   - Risk_Status: get the ""Prior to Risk Control"" Risk evaluation value
+
+    - CP: extracted CP value from the table and trim ""No""
+
+    -Traceability: get from document on under the following heading ""Trace(s) to Module DFMEA risk controls: Document#, Tag#; cause  ""
+ 
+    - Extract any standards that are present in any column.
+
+3. Ignore if Prior to Risk Control Risk evaluation = Low & Not Reasonably Foreseeable
+ 
+OUTPUT REQUIREMENT:
+
+Return STRICTLY a JSON array matching this exact structure. Do NOT wrap in markdown or add commentary.
+ 
+[
+
+  {
+
+    ""RA_Number"": ""{ra_number}"",
+
+    ""FMEA_Number"": ""{fmea_number}"",
+
+    ""Risk_Status"": ""{Risk_Status}"",
+
+    ""EDO_Number"": ""EDO-XX"",
+
+    ""Status"": ""New EDO"",
+
+    ""Product_Feature_Function"": ""<Extracted Failure Mode>"",
+
+    ""Reason_Identified_as_EDO"": ""<Cause>\n\nA failure in the system may cause the following sequence of events: <FSE> This leads to the hazardous situation of <Hazardous Situation>, resulting in potential harm: <Harm>"",
+
+    ""Verification_Reference"": ""<comma-separated list of all tags or None>"",
+
+    ""Standards"":""<Extracted standards>"",
+
+    ""Traceability"":""<Extracted new edo trace>"",
+
+    ""EDO_Location"": ""None"",
+
+    ""EDO_Description"": ""None"",
+
+    ""Reason_Identified_as_EDO_ColH"": ""None"",
+
+    ""Project_code"":""<extracted cp>""
+
+  }
+
+]
+ ","2026-09-08 14:52:19.413561","You are a helpful assistant that extracts specific information from the provided context.","Essential_Design_Output_Template_QS00"
